@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "asimovsbox"
+version = "0.1.0"
+description = "A red/blue escort-and-search playground for cheap multi-agent robots — Phase 0 sim twin."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+# The Phase-0 sim is pure standard library on purpose: clone and run, no install.
+dependencies = []
+
+[project.optional-dependencies]
+# Only needed for the optional matplotlib animation path and future RL work.
+viz = ["matplotlib>=3.7"]
+dev = ["pytest>=7.0"]
+
+[project.scripts]
+asimovsbox-demo = "asimovsbox.run_demo:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
